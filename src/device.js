@@ -5,6 +5,8 @@ export const FLIN=has('OES_texture_float_linear')&&Q.get('flin')!=='0',FBUF=has(
 export const TOUCH=matchMedia('(pointer:coarse)').matches||Q.get('touch')==='1'
 export const LITE=Q.has('lite')?Q.get('lite')!=='0':TOUCH||!BC||!FLIN
 export const OK=!!c&&FBUF&&(LITE?ETC:BC)
-export const ROOT=LITE?'/m':''
+// BASE lets the web build run from a subfolder such as /cda-sail/. ROOT adds the phone data folder.
+export const BASE=import.meta.env.BASE_URL.replace(/\/$/,'')
+export const ROOT=BASE+(LITE?'/m':'')
 export const REV=Q.get('rev')!=='0'
 c?.getExtension('WEBGL_lose_context')?.loseContext()

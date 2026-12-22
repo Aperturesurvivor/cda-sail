@@ -1,4 +1,5 @@
 // Resort, marina, boardwalk and the city, placed from OpenStreetMap outlines and LiDAR heights.
+import {BASE} from './device.js'
 import * as THREE from 'three'
 import {get} from './bin.js'
 import {std,G} from './env.js'
@@ -87,7 +88,7 @@ function resort(B,rings){
   B.push(-1036,0,-1955);B.box('wood',0,1.9,0,18,.35,42,[.62,.5,.4]);for(let i=0;i<8;i++)for(const s of [-8.6,8.6])B.cyl('timber',s,-5,-20+i*5.8,.25,8.3,8,TIM);B.pop()
 }
 export async function buildTown(T,tex,scene){
-  const [bl,piers,blue]=await Promise.all(['buildings','piers','blue'].map(f=>get(`/data/${f}.json`)))
+  const [bl,piers,blue]=await Promise.all(['buildings','piers','blue'].map(f=>get(`${BASE}/data/${f}.json`)))
   const M=materials(tex),g=new THREE.Group();const RB=new Builder(),skip=new Set([1068866013,559519089])
   const pod=bl.find(b=>b.id===559519089)
   resort(RB,{pod:pod.p});

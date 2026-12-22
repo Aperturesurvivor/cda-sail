@@ -38,6 +38,7 @@ Start from `examples/water.js` for anything with water, sky or the boat. It is t
 - `r.capabilities.reversedDepthBuffer` can be false. Then far depth is 1. See `RV` in `main.js`.
 - `env.set(k)` is async and must finish before the first frame.
 - `device.js` picks `LITE` (phones) at import time. `?lite=1`, `?lite=0` and `?touch=1` force it. LITE reads from `public/m`.
+- Build file addresses from `ROOT` or `BASE` in `device.js`. The web build uses relative addresses, so it can run from a subfolder.
 
 ## Data formats (little endian)
 
