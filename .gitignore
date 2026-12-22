@@ -1,0 +1,13 @@
+node_modules/
+dist/
+deploy/
+.vercel/
+.venv/
+.env*
+.DS_Store
+
+# 3D data: run "node get-data.mjs"
+public/data/
+public/tex/
+public/rocks/
+public/m/
